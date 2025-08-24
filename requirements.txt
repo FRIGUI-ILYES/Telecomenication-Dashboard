@@ -1,0 +1,14 @@
+dash==2.9.3
+dash-bootstrap-components==1.4.1
+pandas==2.0.0
+plotly==5.14.1
+gunicorn==21.2.0
+dash-auth==2.1.0
+dash-table==5.0.0
+numpy==1.24.3
+flask==2.3.2
+
+# New packages for report generation
+python-docx==0.8.11
+pillow==9.5.0
+kaleido==0.2.1 

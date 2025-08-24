@@ -1,0 +1,23 @@
+/* Custom nav link active state for better contrast and modern look */
+.custom-nav-link.active, .custom-nav-link:active, .custom-nav-link:focus {
+    background: linear-gradient(90deg, #23272f 0%, #3a3f4b 100%) !important;
+    color: #f1f1f1 !important;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 16px rgba(30,34,40,0.10);
+    transition: background 0.25s, color 0.2s;
+    border: none;
+}
+
+.custom-nav-link.active .text-light,
+.custom-nav-link:active .text-light,
+.custom-nav-link:focus .text-light {
+    color: #f1f1f1 !important;
+}
+
+/* Optional: subtle hover effect for nav links */
+.custom-nav-link:hover {
+    background: rgba(60, 65, 80, 0.18) !important;
+    color: #e2e8f0 !important;
+    border-radius: 0.5rem;
+    transition: background 0.18s, color 0.18s;
+}
