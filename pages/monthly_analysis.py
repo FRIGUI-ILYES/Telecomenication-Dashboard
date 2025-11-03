@@ -266,9 +266,9 @@ def get_monthly_layout(df):
             dbc.CardHeader([
                 dbc.Tabs(
                     [
-                        dbc.Tab(label="Tendances", tab_id="trends", label_style={"font-weight": "bold"}),
-                        dbc.Tab(label="Comparaisons", tab_id="comparisons", label_style={"font-weight": "bold"}),
-                        dbc.Tab(label="Distribution", tab_id="distribution", label_style={"font-weight": "bold"}),
+                        dbc.Tab(label="Tendances", tab_id="trends", className="tab-trends", label_style={"font-weight": "bold", "color": "black"}),
+                        dbc.Tab(label="Comparaisons", tab_id="comparisons", className="tab-comparisons", label_style={"font-weight": "bold", "color": "black"}),
+                        dbc.Tab(label="Distribution", tab_id="distribution", className="tab-distribution", label_style={"font-weight": "bold", "color": "black"}),
                     ],
                     id="visual-tabs",
                     active_tab="trends",
@@ -284,7 +284,11 @@ def get_monthly_layout(df):
                             dbc.Card([
                                 dbc.CardHeader("Évolution des Activations", className="bg-light"),
                                 dbc.CardBody([
-                                    dcc.Graph(id="monthly-trend-chart", config={'displayModeBar': False})
+                                    html.Div(
+                                        dcc.Graph(id="monthly-trend-chart", config={'displayModeBar': False}, style={'height': '400px'}),
+                                                                    style={'overflowX': 'auto', 'overflowY': 'auto'}
+
+                                    )
                                 ])
                             ], className="mb-4 h-100")
                         ], md=6),
@@ -294,7 +298,10 @@ def get_monthly_layout(df):
                             dbc.Card([
                                 dbc.CardHeader("Taux de Croissance", className="bg-light"),
                                 dbc.CardBody([
-                                    dcc.Graph(id="growth-rate-chart", config={'displayModeBar': False})
+                                    html.Div(
+                                        dcc.Graph(id="growth-rate-chart", config={'displayModeBar': False}, style={'height': '400px'}),
+                                        style={'overflowX': 'auto', 'overflowY': 'auto'}
+                                    )
                                 ])
                             ], className="mb-4 h-100")
                         ], md=12),
@@ -317,7 +324,10 @@ def get_monthly_layout(df):
                             dbc.Card([
                                 dbc.CardHeader("Activations par Type d'Offre", className="bg-light"),
                                 dbc.CardBody([
-                                    dcc.Graph(id="monthly-by-type-chart", config={'displayModeBar': False})
+                                    html.Div(
+                                        dcc.Graph(id="monthly-by-type-chart", config={'displayModeBar': False}, style={'height': '400px'}),
+                                        style={'overflowX': 'auto', 'overflowY': 'auto'}
+                                    )
                                 ])
                             ], className="mb-4 h-100")
                         ], md=6),
@@ -325,7 +335,10 @@ def get_monthly_layout(df):
                             dbc.Card([
                                 dbc.CardHeader("Activations par Canal", className="bg-light"),
                                 dbc.CardBody([
-                                    dcc.Graph(id="monthly-by-channel-chart", config={'displayModeBar': False})
+                                    html.Div(
+                                        dcc.Graph(id="monthly-by-channel-chart", config={'displayModeBar': False}, style={'height': '400px'}),
+                                        style={'overflowX': 'auto', 'overflowY': 'auto'}
+                                    )
                                 ])
                             ], className="mb-4 h-100")
                         ], md=6),
@@ -335,7 +348,10 @@ def get_monthly_layout(df):
                             dbc.Card([
                                 dbc.CardHeader("Activations par Région", className="bg-light"),
                                 dbc.CardBody([
-                                    dcc.Graph(id="monthly-by-region-chart", config={'displayModeBar': False})
+                                    html.Div(
+                                        dcc.Graph(id="monthly-by-region-chart", config={'displayModeBar': False}, style={'height': '400px'}),
+                                        style={'overflowX': 'auto', 'overflowY': 'auto'}
+                                    )
                                 ])
                             ], className="mb-4 h-100")
                         ], md=6),
@@ -343,7 +359,10 @@ def get_monthly_layout(df):
                             dbc.Card([
                                 dbc.CardHeader("Performance des Canaux", className="bg-light"),
                                 dbc.CardBody([
-                                    dcc.Graph(id="channel-performance-chart", config={'displayModeBar': False})
+                                    html.Div(
+                                        dcc.Graph(id="channel-performance-chart", config={'displayModeBar': False}, style={'height': '400px'}),
+                                        style={'overflowX': 'auto', 'overflowY': 'auto'}
+                                    )
                                 ])
                             ], className="mb-4 h-100")
                         ], md=6),
@@ -358,7 +377,10 @@ def get_monthly_layout(df):
                             dbc.Card([
                                 dbc.CardHeader("Distribution des Activations", className="bg-light"),
                                 dbc.CardBody([
-                                    dcc.Graph(id="activation-distribution-chart", config={'displayModeBar': False})
+                                    html.Div(
+                                        dcc.Graph(id="activation-distribution-chart", config={'displayModeBar': False}, style={'height': '400px'}),
+                                        style={'overflowX': 'auto', 'overflowY': 'auto'}
+                                    )
                                 ])
                             ], className="mb-4 h-100")
                         ], md=6),
@@ -366,7 +388,10 @@ def get_monthly_layout(df):
                             dbc.Card([
                                 dbc.CardHeader("Parts de Marché", className="bg-light"),
                                 dbc.CardBody([
-                                    dcc.Graph(id="market-share-chart", config={'displayModeBar': False})
+                                    html.Div(
+                                        dcc.Graph(id="market-share-chart", config={'displayModeBar': False}, style={'height': '400px'}),
+                                        style={'overflowX': 'auto', 'overflowY': 'auto'}
+                                    )
                                 ])
                             ], className="mb-4 h-100")
                         ], md=6),
@@ -398,7 +423,6 @@ def toggle_filters(n_clicks, is_open):
         return not is_open
     return is_open
 
-# Callback pour changer les onglets de visualisation
 @callback(
     [Output("trends-content", "style"),
      Output("comparisons-content", "style"),
@@ -406,14 +430,18 @@ def toggle_filters(n_clicks, is_open):
     Input("visual-tabs", "active_tab")
 )
 def switch_tab(active_tab):
+    hidden_style = {"display": "none"}
+    visible_style = {"display": "block"}
+    
     if active_tab == "trends":
-        return {"display": "block"}, {"display": "none"}, {"display": "none"}
+        return visible_style, hidden_style, hidden_style
     elif active_tab == "comparisons":
-        return {"display": "none"}, {"display": "block"}, {"display": "none"}
+        return hidden_style, visible_style, hidden_style
     elif active_tab == "distribution":
-        return {"display": "none"}, {"display": "none"}, {"display": "block"}
-    return {"display": "block"}, {"display": "none"}, {"display": "none"}
-
+        return hidden_style, hidden_style, visible_style
+    
+    # Default to trends tab
+    return visible_style, hidden_style, hidden_style
 @callback(
     [Output('year-dropdown', 'value'),
      Output('month-range-slider', 'value'),

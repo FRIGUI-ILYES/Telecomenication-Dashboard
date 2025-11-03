@@ -21,3 +21,18 @@
     border-radius: 0.5rem;
     transition: background 0.18s, color 0.18s;
 }
+
+/* assets/custom.css */
+.custom-tab-label {
+    color: blue !important;
+    font-weight: bold;
+}
+.tab-trends {
+    color: blue !important;
+}
+.tab-comparisons {
+    color: green !important;
+}
+.tab-distribution {
+    color: red !important;
+}

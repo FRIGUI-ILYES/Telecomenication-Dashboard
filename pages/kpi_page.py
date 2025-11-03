@@ -360,7 +360,13 @@ def get_kpi_layout(df):
                 dbc.Card([
                     dbc.CardHeader("Activations par Type d'Offre", className="bg-light"),
                     dbc.CardBody([
-                        dcc.Graph(id='activations-by-offer-type')
+                        html.Div(
+                            dcc.Graph(
+                                id='activations-by-offer-type',
+                                style={'height': '400px'}
+                            ),
+                            style={'overflowX': 'auto', 'overflowY': 'auto'}
+                        )
                     ])
                 ], className="h-100 chart-container"),
             ], md=6),
@@ -368,18 +374,31 @@ def get_kpi_layout(df):
                 dbc.Card([
                     dbc.CardHeader("Activations par Région", className="bg-light"),
                     dbc.CardBody([
-                        dcc.Graph(id='activations-by-region')
+                        html.Div(
+                            dcc.Graph(
+                                id='activations-by-region',
+                                style={'height': '400px'}
+                            ),
+                            style={'overflowX': 'auto', 'overflowY': 'auto'}
+                        )
                     ])
                 ], className="h-100 chart-container"),
             ], md=6),
         ], className="mb-4"),
-        
-        # Replace the trend chart row with the new grouped bar chart
+# Canal Region Bar
         dbc.Row([
             dbc.Col([
                 dbc.Card([
+                    dbc.CardHeader("Canal par Région", className="bg-light"),
                     dbc.CardBody([
-                        dcc.Graph(id='canal-region-bar', figure=canal_region_fig)
+                        html.Div(
+                            dcc.Graph(
+                                id='canal-region-bar',
+                                figure=canal_region_fig,
+                                style={'height': '400px'}
+                            ),
+                            style={'overflowX': 'auto', 'overflowY': 'auto'}
+                        )
                     ])
                 ], className="h-100 chart-container"),
             ], md=12),
@@ -388,13 +407,20 @@ def get_kpi_layout(df):
             dbc.Col([
                 dbc.Card([
                     dbc.CardBody([
-                        dcc.Graph(id='zone-region-bar', figure=zone_region_bar_fig)
+                        html.Div(
+                            dcc.Graph(
+                                id='zone-region-bar',
+                                figure=zone_region_bar_fig,
+                                style={'height': '400px'}
+                            ),
+                            style={'overflowX': 'auto', 'overflowY': 'auto'}
+                        )
                     ])
                 ], className="h-100 chart-container"),
             ], md=12),
         ], className="mb-4"),
-        
-        # Charts Row 1 removed (duplicate callback-driven charts)
+
+
         
         # Performance Gauge
         dbc.Row([
@@ -402,6 +428,8 @@ def get_kpi_layout(df):
                 dbc.Card([
                     dbc.CardHeader("Performance Globale", className="bg-light"),
                     dbc.CardBody([
+                                                html.Div(
+
                         dcc.Graph(
                             id='activations-gauge',
                             figure=go.Figure(go.Indicator(
@@ -431,127 +459,130 @@ def get_kpi_layout(df):
                             ),
                             config={'displayModeBar': False}
                         ),
+                                                    style={'overflowX': 'auto', 'overflowY': 'auto'}
+
+                                                )
                     ]),
                 ], className="h-100 chart-container"),
             ], md=12),
         ], className="mb-4"),
         
-        # Charts Row 2: Region-based bar charts (improved spacing and scroll)
+        
+        # Region Bar Chart
         dbc.Row([
             dbc.Col([
                 dbc.Card([
                     dbc.CardHeader("Activations par Région (Barres)", className="bg-light"),
                     dbc.CardBody([
                         html.Div(
-                            dcc.Graph(id='bar-activations-by-region'),
-                            style={'overflowX': 'auto'}
+                            dcc.Graph(
+                                id='bar-activations-by-region',
+                                style={'height': '400px'}
+                            ),
+                            style={'overflowX': 'auto', 'overflowY': 'auto'}
                         )
-                    ]),
+                    ])
                 ], className="h-100 chart-container"),
             ], md=12),
         ], className="mb-4"),
 
-        # New row: Type de Point de Vente and Classe Canal side by side
+
+        # PDV and Canal Charts
         dbc.Row([
             dbc.Col([
                 dbc.Card([
                     dbc.CardHeader("Activations par Type de Point de Vente", className="bg-light"),
                     dbc.CardBody([
-                        dcc.Graph(id='pdv-type-chart')
-                    ]),
+                        html.Div(
+                            dcc.Graph(
+                                id='pdv-type-chart',
+                                style={'height': '400px'}
+                            ),
+                            style={'overflowX': 'auto', 'overflowY': 'auto'}
+                        )
+                    ])
                 ], className="h-100 chart-container"),
             ], md=6),
             dbc.Col([
                 dbc.Card([
                     dbc.CardHeader("Répartition par Classe Canal", className="bg-light"),
                     dbc.CardBody([
-                        dcc.Graph(id='activations-by-classe-canal')
-                    ]),
+                        html.Div(
+                            dcc.Graph(
+                                id='activations-by-classe-canal',
+                                style={'height': '400px'}
+                            ),
+                            style={'overflowX': 'auto', 'overflowY': 'auto'}
+                        )
+                    ])
                 ], className="h-100 chart-container"),
             ], md=6),
         ], className="mb-4"),
 
-        # New row: Top 10 Points de Vente stretched at the end
+        # Top 10 PDV Chart
         dbc.Row([
             dbc.Col([
                 dbc.Card([
                     dbc.CardHeader("Top 10 Points de Vente", className="bg-light"),
                     dbc.CardBody([
-                        dcc.Graph(id='top-pdv-chart')
-                    ]),
+                        html.Div(
+                            dcc.Graph(
+                                id='top-pdv-chart',
+                                style={'height': '400px'}
+                            ),
+                            style={'overflowX': 'auto', 'overflowY': 'auto'}
+                        )
+                    ])
                 ], className="h-100 chart-container"),
             ], md=12),
         ], className="mb-4"),
-        
-        # Add new row for Street vs Franchise comparison
+      # Street vs Franchise Comparison
         dbc.Row([
             dbc.Col([
                 dbc.Card([
                     dbc.CardHeader("Comparaison: Points de Vente 'Street' vs 'Franchise'", className="bg-light"),
                     dbc.CardBody([
-                        dcc.Graph(
-                            id='street-vs-franchise-comparison',
-                            figure=px.bar(
-                                street_vs_franchise_df,
-                                x='Category',
-                                y=['Activations', 'Count'],
-                                barmode='group',
-                                title="Comparaison entre Points de Vente 'Street' et 'Franchise'",
-                                labels={
-                                    'value': 'Valeur',
-                                    'Category': 'Catégorie',
-                                    'variable': 'Métrique'
-                                },
-                                color_discrete_map={
-                                    'Activations': '#636EFA',
-                                    'Count': '#EF553B'
-                                }
-                            ).update_layout(
-                                template='plotly_white',
-                                plot_bgcolor='rgba(0, 0, 0, 0)',
-                                paper_bgcolor='rgba(0, 0, 0, 0)',
-                                margin=dict(l=20, r=20, t=40, b=20),
-                                legend_title_text='Métrique',
-                                xaxis_title="",
-                                yaxis_title="Valeur"
+                        html.Div(
+                            dcc.Graph(
+                                id='street-vs-franchise-comparison',
+                                figure=px.bar(
+                                    street_vs_franchise_df,
+                                    x='Category',
+                                    y=['Activations', 'Count'],
+                                    barmode='group',
+                                ).update_layout(
+                                    template='plotly_white',
+                                    plot_bgcolor='rgba(0, 0, 0, 0)',
+                                    paper_bgcolor='rgba(0, 0, 0, 0)',
+                                    margin=dict(l=20, r=20, t=40, b=20)
+                                ),
+                                style={'height': '400px'}
                             ),
-                            config={'displayModeBar': False}
-                        ),
-                    ]),
+                            style={'overflowX': 'auto', 'overflowY': 'auto'}
+                        )
+                    ])
                 ], className="h-100 chart-container"),
             ], md=12),
         ], className="mb-4"),
-        
-        # New row for Distributeur analysis
+
+        # Top 10 Distributeurs
         dbc.Row([
             dbc.Col([
                 dbc.Card([
                     dbc.CardHeader("Top 10 Distributeurs par Activations", className="bg-light"),
                     dbc.CardBody([
-                        dcc.Graph(
-                            id='top-distributors-chart',
-                            figure=px.bar(
-                                top_distributors,
-                                x='Distributeur',
-                                y='Nbr Activation',
-                                title="Top 10 Distributeurs par Nombre d'Activations",
-                                color='Nbr Activation',
-                                color_continuous_scale='blues',
-                                labels={'Nbr Activation': "Nombre d'Activations", 'Distributeur': "Distributeur"}
-                            ).update_layout(
-                                template='plotly_white',
-                                plot_bgcolor='rgba(0, 0, 0, 0)',
-                                paper_bgcolor='rgba(0, 0, 0, 0)',
-                                margin=dict(l=20, r=20, t=40, b=20),
-                                xaxis_tickangle=-45
+                        html.Div(
+                            dcc.Graph(
+                                id='top-distributors-chart',
+                                style={'height': '400px'}
                             ),
-                            config={'displayModeBar': False}
-                        ),
-                    ]),
+                            style={'overflowX': 'auto', 'overflowY': 'auto'}
+                        )
+                    ])
                 ], className="h-100 chart-container"),
             ], md=12),
         ], className="mb-4"),
-        
+
         # Footer
         dbc.Row([
             dbc.Col([

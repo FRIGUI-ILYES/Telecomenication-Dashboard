@@ -2,6 +2,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import plotly.io as pio
+import gc
 from theme import COLORS, TYPOGRAPHY, SIZING, PLOTLY_THEME, apply_theme_to_figure
 
 EXPECTED_COLUMNS = [
@@ -87,21 +88,29 @@ def prepare_df(df):
     
     return df
 
-# Helper function to ensure all charts use the theme
-def create_themed_figure(fig_func, *args, **kwargs):
-    """
-    Creates a figure using the provided function and applies the theme
-    
-    Args:
-        fig_func: A function that returns a plotly figure (px.bar, px.pie, etc.)
-        *args, **kwargs: Arguments to pass to the figure function
+def create_themed_figure(px_func, *args, **kwargs):
+    """Create a themed figure with memory management"""
+    try:
+        # Create new figure
+        fig = px_func(*args, **kwargs)
         
-    Returns:
-        A themed plotly figure
-    """
-    fig = fig_func(*args, **kwargs)
-    return apply_theme_to_figure(fig)
-
+        # Convert data to list to prevent accumulation
+        fig.data = list(fig.data)
+        
+        # Apply theme
+        fig.update_layout(
+            template='plotly_white',
+            plot_bgcolor='rgba(0, 0, 0, 0)',
+            paper_bgcolor='rgba(0, 0, 0, 0)',
+            font=dict(family="Inter, sans-serif")
+        )
+        
+        return fig
+    
+    except Exception as e:
+        print(f"Error in create_themed_figure: {e}")
+        return go.Figure()    
+            
 # Configure Plotly theme
 def configure_plotly_theme():
     """Configure Plotly Express to use our custom theme by default"""
